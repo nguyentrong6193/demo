@@ -157,3 +157,17 @@ footer .demo-note{margin-top:30px;padding-top:18px;border-top:1px solid rgba(255
   .spcta .btn{flex:1;text-align:center;padding:12px 10px;font-size:13px}
   body{padding-bottom:70px}
 }
+
+/* ảnh thật */
+.ph[data-img]{background-size:cover;background-position:center}
+.ph[data-img]::after{display:none}
+.ph[data-img="hero"]{background-image:url(img/hero.jpg);background-position:58% center}
+.ph[data-img="trainer"]{background-image:url(img/trainer.jpg)}
+.ph[data-img="bowl"]{background-image:url(img/bowl.jpg)}
+.ph[data-img="dumbbell"]{background-image:url(img/dumbbell.jpg)}
+.ph[data-img="stretch"]{background-image:url(img/stretch.jpg)}
+.ph[data-img="beginner"]{background-image:url(img/beginner.jpg);background-position:70% center}
+.ph[data-img="cafe-food"]{background-image:url(img/cafe-food.jpg)}
+.ph[data-img="smoothie"]{background-image:url(img/smoothie.jpg)}
+.ph[data-img="salad"]{background-image:url(img/salad.jpg)}
+.ph[data-img="studio"]{background-image:url(img/studio.jpg)}

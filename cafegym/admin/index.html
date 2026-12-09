@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>管理画面デモ｜LUMIÈRE</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3ef;--side:#3d3632;--ink:#3d3632;--muted:#8a8079;--line:#e8e1d9;--card:#fff;--sage:#6f8269;--sage-l:#e6ece3;--rose:#c98f85;--rose-l:#f6e4e0;--amber:#c9a25f;--amber-l:#f6edd9;--blue:#6b88a6;--blue-l:#e3ebf3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--ink);font-size:13px;display:flex;min-height:100vh;letter-spacing:.02em}
+aside{width:224px;background:var(--side);color:#d8cfc7;flex-shrink:0;display:flex;flex-direction:column}
+.brand{padding:22px 22px 18px;border-bottom:1px solid rgba(255,255,255,.08)}
+.brand b{font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:.16em;color:#fff;font-weight:500;display:block}
+.brand small{font-size:10px;letter-spacing:.12em;opacity:.7}
+nav{padding:12px 10px;flex:1}
+nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;color:inherit;text-decoration:none;margin-bottom:2px}
+nav a:hover{background:rgba(255,255,255,.06)}
+nav a.on{background:rgba(255,255,255,.12);color:#fff}
+nav .i{width:18px;text-align:center;opacity:.85}
+nav .bd{margin-left:auto;background:var(--rose);color:#fff;font-size:10px;border-radius:999px;padding:0 7px}
+nav .sep{font-size:10px;opacity:.5;padding:14px 12px 6px;letter-spacing:.1em}
+.me{padding:16px 22px;border-top:1px solid rgba(255,255,255,.08);font-size:12px}
+.me span{display:block;opacity:.6;font-size:11px}
+main{flex:1;min-width:0}
+.top{height:60px;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 28px;gap:16px}
+.top h1{font-size:17px;font-weight:500}
+.top .sp{flex:1}
+.search{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;width:240px;color:var(--muted)}
+.bell{position:relative;font-size:16px}.bell::after{content:"";position:absolute;top:-1px;right:-3px;width:7px;height:7px;border-radius:50%;background:var(--rose)}
+.content{padding:24px 28px}
+.scr{display:none}.scr.on{display:block}
+.row{display:grid;gap:16px;margin-bottom:16px}
+.c4{grid-template-columns:repeat(4,1fr)}.c2{grid-template-columns:1.4fr 1fr}.c21{grid-template-columns:2fr 1fr}.c11{grid-template-columns:1fr 1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.card h2{font-size:14px;font-weight:500;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.card h2 .r{margin-left:auto;font-size:12px;color:var(--sage);font-weight:400}
+.kpi .l{color:var(--muted);font-size:12px}
+.kpi .v{font-size:28px;font-weight:700;margin:4px 0}
+.kpi .v small{font-size:13px;font-weight:400;color:var(--muted);margin-left:4px}
+.kpi .d{font-size:11px;color:var(--sage)}.kpi .d.dn{color:var(--rose)}
+table{width:100%;border-collapse:collapse}
+th{font-weight:500;color:var(--muted);font-size:11px;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.tag{display:inline-block;font-size:11px;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.t-g{background:var(--sage-l);color:var(--sage)}.t-r{background:var(--rose-l);color:var(--rose)}.t-a{background:var(--amber-l);color:#9a7633}.t-b{background:var(--blue-l);color:var(--blue)}.t-n{background:#efebe7;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--sage);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;font-size:12px;cursor:pointer}
+.btn.o{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.bar{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.bar .sp{flex:1}
+.flt{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;font:inherit;font-size:12px}
+.av{width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-size:11px;margin-right:8px;vertical-align:middle}
+.tl{display:flex;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.tl:last-child{border:0}.tl .tm{width:46px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tl .who{flex:1}
+.chart{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:10px}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+.chart i{display:block;width:100%;border-radius:6px 6px 0 0;background:var(--sage-l)}
+.chart i.b{background:var(--sage)}
+/* calendar */
+.cal{display:grid;grid-template-columns:56px repeat(6,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.cal div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:44px;padding:4px;font-size:11px;position:relative}
+.cal .h{background:#faf8f5;text-align:center;font-weight:500;min-height:auto;padding:8px 4px}
+.cal .t{color:var(--muted);text-align:right;padding-right:8px}
+.ev{border-radius:6px;padding:3px 6px;line-height:1.35}
+.ev b{font-weight:500;display:block}
+.e1{background:var(--sage-l);border-left:3px solid var(--sage)}.e2{background:var(--rose-l);border-left:3px solid var(--rose)}.e3{background:var(--blue-l);border-left:3px solid var(--blue)}
+.lg{display:flex;gap:14px;font-size:11px;color:var(--muted)}.lg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.lg .a::before{background:var(--sage)}.lg .b::before{background:var(--rose)}.lg .c::before{background:var(--blue)}
+/* editor */
+.f{margin-bottom:14px}.f label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+.in{border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:#fff;width:100%;font:inherit}
+.ed{min-height:170px;line-height:1.9}
+.tb{display:flex;gap:4px;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:6px;background:#faf8f5}
+.tb span{padding:2px 8px;border-radius:4px;color:var(--muted)}
+.tb+.in{border-radius:0 0 8px 8px}
+.img{height:120px;border-radius:8px;background:linear-gradient(135deg,#f3d9d2,#efe5da 55%,#dfe6d8);display:grid;place-items:center;color:var(--muted);font-size:12px}
+.sw{display:inline-block;width:34px;height:19px;border-radius:999px;background:var(--sage);position:relative;vertical-align:middle}
+.sw::after{content:"";position:absolute;top:2px;right:2px;width:15px;height:15px;border-radius:50%;background:#fff}
+.sw.off{background:#d6cfc8}.sw.off::after{right:auto;left:2px}
+.msg{background:#faf8f5;border-radius:10px;padding:12px 14px;line-height:1.8;margin-bottom:10px}
+.msg .m{font-size:11px;color:var(--muted);margin-bottom:4px}
+.mine{background:var(--sage-l)}
+.sel td{background:#faf8f5}
+.note{font-size:11px;color:var(--muted);margin-top:10px}
+.demo{position:fixed;right:14px;bottom:12px;background:var(--ink);color:#fff;font-size:11px;padding:6px 12px;border-radius:999px;opacity:.85}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand"><b>LUMIÈRE</b><small>管理画面 ADMIN</small></div>
+  <nav id="nav">
+    <a href="#dashboard"><span class="i">◎</span>ダッシュボード</a>
+    <a href="#yoyaku"><span class="i">▦</span>予約管理<span class="bd">3</span></a>
+    <a href="#kaiin"><span class="i">☺</span>会員管理</a>
+    <a href="#toiawase"><span class="i">✉</span>お問い合わせ<span class="bd">2</span></a>
+    <div class="sep">サイト更新</div>
+    <a href="#oshirase"><span class="i">✎</span>お知らせ・ブログ</a>
+    <a href="#menu"><span class="i">☕</span>カフェメニュー</a>
+    <a href="#ryokin"><span class="i">¥</span>料金プラン</a>
+    <div class="sep">運営</div>
+    <a href="#shift"><span class="i">◷</span>スタッフ・シフト</a>
+    <a href="#settei"><span class="i">⚙</span>設定・権限</a>
+  </nav>
+  <div class="me">山本 さくら<span>オーナー（全権限）</span></div>
+</aside>
+<main>
+  <div class="top"><h1 id="ttl">ダッシュボード</h1><div class="sp"></div><div class="search">🔍 会員名・予約番号で検索</div><span class="bell">🔔</span></div>
+  <div class="content">
+
+  <!-- ダッシュボード -->
+  <section class="scr" id="dashboard" data-t="ダッシュボード">
+    <div class="row c4">
+      <div class="card kpi"><div class="l">本日の予約</div><div class="v">12<small>件</small></div><div class="d">うち体験 3件</div></div>
+      <div class="card kpi"><div class="l">今月の体験申込</div><div class="v">28<small>件</small></div><div class="d">▲ 前月比 +6</div></div>
+      <div class="card kpi"><div class="l">体験 → 入会率</div><div class="v">42<small>%</small></div><div class="d">▲ 前月比 +5pt</div></div>
+      <div class="card kpi"><div class="l">未対応のお問い合わせ</div><div class="v">2<small>件</small></div><div class="d dn">24時間以内に返信しましょう</div></div>
+    </div>
+    <div class="row c2">
+      <div class="card"><h2>今日の予定<span class="r">予約管理へ →</span></h2>
+        <div class="tl"><span class="tm">09:00</span><span class="who">佐藤 美咲 さま<br><span class="tag t-g">月4回</span> ボディメイク</span><span>トレーナーA</span></div>
+        <div class="tl"><span class="tm">10:30</span><span class="who">高橋 由衣 さま<br><span class="tag t-r">体験</span> カウンセリング＋体験</span><span>トレーナーB</span></div>
+        <div class="tl"><span class="tm">12:00</span><span class="who">伊藤 綾 さま<br><span class="tag t-g">月8回</span> 姿勢改善</span><span>トレーナーA</span></div>
+        <div class="tl"><span class="tm">18:30</span><span class="who">渡辺 真由 さま<br><span class="tag t-r">体験</span> カウンセリング＋体験</span><span>トレーナーB</span></div>
+        <div class="tl"><span class="tm">19:30</span><span class="who">中村 彩花 さま<br><span class="tag t-g">月2回</span> 体力づくり</span><span>トレーナーA</span></div>
+      </div>
+      <div class="card"><h2>月別 体験申込と入会</h2>
+        <div class="chart">
+          <div><i style="height:60px"></i>12月</div><div><i style="height:78px"></i>1月</div><div><i style="height:92px"></i>2月</div><div><i class="b" style="height:118px"></i>3月</div>
+        </div>
+        <p class="note">体験申込数（濃い色＝今月）。入会率・継続率もここで確認できます。</p>
+        <h2 style="margin-top:16px">お知らせの公開状況</h2>
+        <div class="tl"><span class="who">オープン記念キャンペーン</span><span class="tag t-g">公開中</span></div>
+        <div class="tl"><span class="who">春の体験キャンペーン</span><span class="tag t-a">予約公開 3/20</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 予約管理 -->
+  <section class="scr" id="yoyaku" data-t="予約管理">
+    <div class="bar"><button class="btn o">‹ 前週</button><b style="font-size:14px">2027年3月1日（月）〜 3月6日（土）</b><button class="btn o">翌週 ›</button><div class="sp"></div>
+      <div class="lg"><span class="a">会員セッション</span><span class="b">体験</span><span class="c">カウンセリング</span></div><button class="btn">＋ 予約を追加</button></div>
+    <div class="cal">
+      <div class="h"></div><div class="h">3/1 月</div><div class="h">3/2 火</div><div class="h">3/3 水<br><span class="tag t-n">定休日</span></div><div class="h">3/4 木</div><div class="h">3/5 金</div><div class="h">3/6 土</div>
+      <div class="t">9:00</div><div><div class="ev e1"><b>佐藤 さま</b>トレーナーA</div></div><div></div><div></div><div><div class="ev e1"><b>小林 さま</b>トレーナーB</div></div><div></div><div><div class="ev e2"><b>体験：加藤 さま</b>トレーナーA</div></div>
+      <div class="t">10:30</div><div><div class="ev e2"><b>体験：高橋 さま</b>トレーナーB</div></div><div><div class="ev e1"><b>山田 さま</b>トレーナーA</div></div><div></div><div></div><div><div class="ev e3"><b>相談：吉田 さま</b>オーナー</div></div><div><div class="ev e1"><b>松本 さま</b>トレーナーB</div></div>
+      <div class="t">12:00</div><div><div class="ev e1"><b>伊藤 さま</b>トレーナーA</div></div><div></div><div></div><div><div class="ev e2"><b>体験：井上 さま</b>トレーナーA</div></div><div><div class="ev e1"><b>木村 さま</b>トレーナーB</div></div><div></div>
+      <div class="t">18:30</div><div><div class="ev e2"><b>体験：渡辺 さま</b>トレーナーB</div></div><div><div class="ev e1"><b>林 さま</b>トレーナーA</div></div><div></div><div><div class="ev e1"><b>清水 さま</b>トレーナーB</div></div><div><div class="ev e1"><b>森 さま</b>トレーナーA</div></div><div></div>
+      <div class="t">19:30</div><div><div class="ev e1"><b>中村 さま</b>トレーナーA</div></div><div></div><div></div><div></div><div><div class="ev e2"><b>体験：池田 さま</b>トレーナーB</div></div><div></div>
+    </div>
+    <p class="note">ホームページの予約フォームから入った予約は自動でカレンダーに反映。お客様には確認メール・前日リマインドを自動送信します。</p>
+  </section>
+
+  <!-- 会員管理 -->
+  <section class="scr" id="kaiin" data-t="会員管理">
+    <div class="bar"><select class="flt"><option>すべてのプラン</option></select><select class="flt"><option>在籍中</option></select><input class="flt" placeholder="名前・電話番号で検索" style="width:220px"><div class="sp"></div><button class="btn o">CSV出力</button><button class="btn">＋ 会員を登録</button></div>
+    <div class="row c21">
+      <div class="card" style="padding:6px 8px">
+        <table>
+          <tr><th>会員</th><th>プラン</th><th>今月の残り回数</th><th>最終来店</th><th>担当</th><th>状態</th></tr>
+          <tr class="sel"><td><span class="av" style="background:#c98f85">佐</span>佐藤 美咲</td><td>月4回</td><td>2 / 4</td><td>3/1</td><td>トレーナーA</td><td><span class="tag t-g">在籍</span></td></tr>
+          <tr><td><span class="av" style="background:#6f8269">伊</span>伊藤 綾</td><td>月8回</td><td>5 / 8</td><td>3/1</td><td>トレーナーA</td><td><span class="tag t-g">在籍</span></td></tr>
+          <tr><td><span class="av" style="background:#6b88a6">山</span>山田 恵</td><td>月4回</td><td>3 / 4</td><td>3/2</td><td>トレーナーA</td><td><span class="tag t-g">在籍</span></td></tr>
+          <tr><td><span class="av" style="background:#c9a25f">中</span>中村 彩花</td><td>月2回</td><td>1 / 2</td><td>2/22</td><td>トレーナーA</td><td><span class="tag t-g">在籍</span></td></tr>
+          <tr><td><span class="av" style="background:#a58b7d">小</span>小林 千尋</td><td>月4回</td><td>4 / 4</td><td>2/14</td><td>トレーナーB</td><td><span class="tag t-a">来店なし14日</span></td></tr>
+          <tr><td><span class="av" style="background:#8a9fb0">松</span>松本 香織</td><td>月2回</td><td>—</td><td>1/30</td><td>トレーナーB</td><td><span class="tag t-n">休会中</span></td></tr>
+        </table>
+      </div>
+      <div class="card"><h2>佐藤 美咲 さま</h2>
+        <table>
+          <tr><td style="color:var(--muted);width:40%">プラン</td><td>月4回（2027/1〜）</td></tr>
+          <tr><td style="color:var(--muted)">目標</td><td>ヒップアップ・体重 −3kg</td></tr>
+          <tr><td style="color:var(--muted)">体組成（初回→今回）</td><td>体脂肪率 29.4% → 27.8%</td></tr>
+          <tr><td style="color:var(--muted)">注意事項</td><td>腰痛歴あり・高負荷スクワット不可</td></tr>
+        </table>
+        <h2 style="margin-top:14px">トレーニング記録</h2>
+        <div class="msg"><div class="m">3/1　トレーナーA</div>ヒップスラスト 20kg×12×3。フォーム安定。次回は重量アップ予定。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- お問い合わせ -->
+  <section class="scr" id="toiawase" data-t="お問い合わせ">
+    <div class="row c11">
+      <div class="card" style="padding:6px 8px">
+        <table>
+          <tr><th>受信日時</th><th>種別</th><th>お名前</th><th>状態</th></tr>
+          <tr class="sel"><td>3/2 21:14</td><td>体験予約</td><td>井上 さま</td><td><span class="tag t-r">未対応</span></td></tr>
+          <tr><td>3/2 13:05</td><td>カフェ</td><td>斎藤 さま</td><td><span class="tag t-r">未対応</span></td></tr>
+          <tr><td>3/1 18:40</td><td>入会について</td><td>吉田 さま</td><td><span class="tag t-a">対応中</span></td></tr>
+          <tr><td>2/28 10:22</td><td>体験予約</td><td>加藤 さま</td><td><span class="tag t-g">完了</span></td></tr>
+          <tr><td>2/27 09:51</td><td>その他</td><td>前田 さま</td><td><span class="tag t-g">完了</span></td></tr>
+        </table>
+      </div>
+      <div class="card"><h2>井上 さま　<span class="tag t-r">未対応</span><span class="r">担当：オーナー</span></h2>
+        <div class="msg"><div class="m">3/2 21:14　ホームページのフォームより</div>運動はほとんど初めてです。3/4（木）のお昼ごろに体験をお願いできますか？産後半年ですが大丈夫でしょうか。</div>
+        <div class="msg mine"><div class="m">返信の下書き（テンプレート「体験予約の確認」）</div>井上さま　お問い合わせありがとうございます。3/4（木）12:00より体験トレーニングのご予約を承りました。産後の方にも負担の少ないメニューをご用意しますので、ご安心ください。</div>
+        <div class="bar" style="margin:0"><div class="sp"></div><button class="btn o">予約に登録</button><button class="btn">返信して完了にする</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- お知らせ -->
+  <section class="scr" id="oshirase" data-t="お知らせ・ブログ">
+    <div class="row c21">
+      <div class="card"><h2>記事を編集</h2>
+        <div class="f"><label>タイトル</label><div class="in">グランドオープンのお知らせ</div></div>
+        <div class="f"><label>本文</label><div class="tb"><span><b>B</b></span><span>見出し</span><span>リスト</span><span>リンク</span><span>画像</span></div>
+          <div class="in ed">いつもありがとうございます。<br>LUMIÈREは3月1日（月）にグランドオープンいたします。<br>オープンを記念して、3月末までにご入会の方は入会金無料。体験トレーニングとカフェドリンクも無料でご案内しています。<br>スタッフ一同、皆さまのご来店を心よりお待ちしております。</div></div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:16px"><h2>公開設定</h2>
+          <div class="f"><label>カテゴリ</label><div class="in">お知らせ</div></div>
+          <div class="f"><label>公開日時</label><div class="in">2027/03/01 07:00（予約公開）</div></div>
+          <div class="f"><label>アイキャッチ画像</label><div class="img">画像をドラッグ＆ドロップ</div></div>
+          <div class="bar" style="margin:0"><button class="btn o">プレビュー</button><div class="sp"></div><button class="btn">予約公開する</button></div>
+        </div>
+        <div class="card"><h2>最近の記事</h2>
+          <div class="tl"><span class="who">グランドオープンのお知らせ</span><span class="tag t-a">予約公開</span></div>
+          <div class="tl"><span class="who">先行体験の受付を開始</span><span class="tag t-g">公開中</span></div>
+          <div class="tl"><span class="who">スタッフ募集</span><span class="tag t-n">下書き</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- カフェメニュー -->
+  <section class="scr" id="menu" data-t="カフェメニュー">
+    <div class="bar"><select class="flt"><option>すべてのカテゴリ</option></select><div class="sp"></div><button class="btn o">並び替え</button><button class="btn">＋ メニューを追加</button></div>
+    <div class="card" style="padding:6px 8px">
+      <table>
+        <tr><th>メニュー名</th><th>カテゴリ</th><th>価格（税込）</th><th>栄養表示</th><th>サイトに表示</th><th>本日売切</th></tr>
+        <tr><td>ベリー＆ヨーグルトのプロテインスムージー</td><td>Drink</td><td>¥780</td><td>たんぱく質 20g</td><td><span class="sw"></span></td><td><span class="sw off"></span></td></tr>
+        <tr><td>抹茶ソイラテ</td><td>Drink</td><td>¥620</td><td>—</td><td><span class="sw"></span></td><td><span class="sw off"></span></td></tr>
+        <tr><td>季節のフルーツスムージー（3月：いちご）</td><td>Drink</td><td>¥700</td><td>—</td><td><span class="sw"></span></td><td><span class="sw"></span></td></tr>
+        <tr><td>グリルチキンのパワーサラダボウル</td><td>Food</td><td>¥1,280</td><td>たんぱく質 32g</td><td><span class="sw"></span></td><td><span class="sw off"></span></td></tr>
+        <tr><td>サーモンとアボカドのポケ</td><td>Food</td><td>¥1,380</td><td>—</td><td><span class="sw"></span></td><td><span class="sw off"></span></td></tr>
+        <tr><td>米粉のプロテインパンケーキ</td><td>Food</td><td>¥980</td><td>たんぱく質 18g</td><td><span class="sw off"></span></td><td><span class="sw off"></span></td></tr>
+      </table>
+    </div>
+    <p class="note">価格や「売切」の切り替えは、保存するとすぐホームページのカフェページに反映されます。</p>
+  </section>
+
+  <!-- 料金プラン -->
+  <section class="scr" id="ryokin" data-t="料金プラン">
+    <div class="row" style="grid-template-columns:repeat(3,1fr)">
+      <div class="card"><h2>月2回プラン<span class="r"><span class="sw"></span></span></h2><div class="f"><label>月額（税込）</label><div class="in">16,500</div></div><div class="f"><label>特典</label><div class="in">体組成測定／ウェア・シューズレンタル</div></div></div>
+      <div class="card"><h2>月4回プラン <span class="tag t-r">人気No.1</span><span class="r"><span class="sw"></span></span></h2><div class="f"><label>月額（税込）</label><div class="in">29,700</div></div><div class="f"><label>特典</label><div class="in">食事アドバイス／ドリンク1杯</div></div></div>
+      <div class="card"><h2>月8回プラン<span class="r"><span class="sw"></span></span></h2><div class="f"><label>月額（税込）</label><div class="in">55,000</div></div><div class="f"><label>特典</label><div class="in">食事アドバイス／ドリンク毎回</div></div></div>
+    </div>
+    <div class="card"><h2>キャンペーン</h2>
+      <table><tr><th>名称</th><th>内容</th><th>期間</th><th>状態</th></tr>
+        <tr><td>オープン記念</td><td>入会金 ¥11,000 → 無料</td><td>2027/3/1〜3/31</td><td><span class="tag t-g">適用中</span></td></tr>
+        <tr><td>お友だち紹介</td><td>紹介者・入会者ともに1回分無料</td><td>常設</td><td><span class="tag t-n">準備中</span></td></tr></table>
+    </div>
+  </section>
+
+  <!-- シフト -->
+  <section class="scr" id="shift" data-t="スタッフ・シフト">
+    <div class="bar"><b style="font-size:14px">2027年3月 第1週</b><div class="sp"></div><button class="btn o">先週をコピー</button><button class="btn">シフトを公開</button></div>
+    <div class="card" style="padding:6px 8px">
+      <table>
+        <tr><th>スタッフ</th><th>3/1 月</th><th>3/2 火</th><th>3/3 水</th><th>3/4 木</th><th>3/5 金</th><th>3/6 土</th></tr>
+        <tr><td><span class="av" style="background:#c98f85">A</span>トレーナーA</td><td>9:00–18:00</td><td>12:00–21:00</td><td><span class="tag t-n">定休</span></td><td>9:00–18:00</td><td>13:00–22:00</td><td>9:00–17:00</td></tr>
+        <tr><td><span class="av" style="background:#6f8269">B</span>トレーナーB</td><td>13:00–22:00</td><td>9:00–18:00</td><td><span class="tag t-n">定休</span></td><td>13:00–22:00</td><td>9:00–18:00</td><td><span class="tag t-a">希望休</span></td></tr>
+        <tr><td><span class="av" style="background:#c9a25f">C</span>カフェ担当C</td><td>9:00–17:00</td><td>9:00–17:00</td><td><span class="tag t-n">定休</span></td><td>11:00–20:00</td><td>9:00–17:00</td><td>9:00–17:00</td></tr>
+      </table>
+    </div>
+    <p class="note">シフトに入っていない時間は予約カレンダーで自動的に受付停止になります。</p>
+  </section>
+
+  <!-- 設定 -->
+  <section class="scr" id="settei" data-t="設定・権限">
+    <div class="row c11">
+      <div class="card"><h2>スタッフと権限</h2>
+        <table><tr><th>名前</th><th>役割</th><th>できること</th></tr>
+          <tr><td>山本 さくら</td><td><span class="tag t-r">オーナー</span></td><td>すべて（料金・権限の変更を含む）</td></tr>
+          <tr><td>トレーナーA</td><td><span class="tag t-g">トレーナー</span></td><td>予約・会員カルテ・自分のシフト</td></tr>
+          <tr><td>トレーナーB</td><td><span class="tag t-g">トレーナー</span></td><td>予約・会員カルテ・自分のシフト</td></tr>
+          <tr><td>カフェ担当C</td><td><span class="tag t-b">カフェ</span></td><td>カフェメニュー・お知らせ</td></tr></table>
+      </div>
+      <div class="card"><h2>店舗の基本設定</h2>
+        <div class="f"><label>ジム営業時間</label><div class="in">平日 7:00–22:00 ／ 土日祝 9:00–19:00</div></div>
+        <div class="f"><label>定休日</label><div class="in">毎週水曜日</div></div>
+        <div class="f"><label>予約受付</label><div class="in">前日 20:00 まで ／ 1枠 60分</div></div>
+        <div class="f"><label>通知</label><div class="in">新しいお問い合わせ・予約をスタッフにメール通知</div></div>
+      </div>
+    </div>
+  </section>
+  </div>
+</main>
+<div class="demo">提案用デモ（架空の店舗・データはサンプル）</div>
+<script>
+function go(){const id=(location.hash||'#dashboard').slice(1);let s=document.getElementById(id);if(!s||!s.classList.contains('scr'))s=document.getElementById('dashboard');
+document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x===s));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+s.id));document.getElementById('ttl').textContent=s.dataset.t;}
+addEventListener('hashchange',go);go();
+</script>
+</body>
+</html>
