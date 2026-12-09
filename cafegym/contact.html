@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>お問い合わせ・体験予約｜LUMIÈRE（デモ）</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div class="phead"><span class="en">Contact</span><h1>お問い合わせ・体験予約</h1><p class="crumb">TOP ／ お問い合わせ</p></div>
+
+  <section>
+    <div class="wrap">
+      <p class="rv" style="text-align:center;color:var(--muted);margin-bottom:30px">体験予約・ご質問は下記フォームよりお送りください。<br>2営業日以内に担当よりご連絡いたします。</p>
+      <form id="f" class="rv" novalidate>
+        <div class="f"><label>お問い合わせ内容<span class="req">必須</span></label>
+          <div class="chips">
+            <label><input type="radio" name="kind" value="体験予約" checked>無料体験の予約</label>
+            <label><input type="radio" name="kind" value="入会">入会について</label>
+            <label><input type="radio" name="kind" value="カフェ">カフェについて</label>
+            <label><input type="radio" name="kind" value="その他">その他</label>
+          </div></div>
+        <div class="f"><label for="n">お名前<span class="req">必須</span></label><input id="n" required placeholder="山田 花子"></div>
+        <div class="f"><label for="e">メールアドレス<span class="req">必須</span></label><input id="e" type="email" required placeholder="example@mail.com"></div>
+        <div class="f"><label for="t">電話番号</label><input id="t" type="tel" placeholder="090-0000-0000"></div>
+        <div class="f"><label for="d">体験のご希望日</label><input id="d" type="date"></div>
+        <div class="f"><label for="m">ご質問・ご要望</label><textarea id="m" placeholder="体調面で気になることなど、ご自由にご記入ください"></textarea></div>
+        <div style="text-align:center"><button class="btn" type="submit">送信する（デモ）</button></div>
+        <div class="ok" id="ok">デモのため送信はされません。<br>本番ではメール通知・自動返信・予約管理ツール連携を設定します。</div>
+      </form>
+    </div>
+  </section>
+</main>
+<script src="site.js"></script>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target;
+  const bad=[...f.querySelectorAll('[required]')].filter(i=>!i.value.trim()||!i.checkValidity());
+  f.querySelectorAll('input').forEach(i=>i.style.borderColor='');
+  if(bad.length){bad.forEach(i=>i.style.borderColor='var(--rose-d)');bad[0].focus();return}
+  document.getElementById('ok').style.display='block';
+});
+</script>
+</body>
+</html>
